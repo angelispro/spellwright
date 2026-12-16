@@ -1,0 +1,551 @@
+/* The Spellwright | layout B, approved 2026-09-02.
+   Source of truth for the look: docs/mockups/console-variations.html */
+.spellwright {
+  --sw-ink: #191813;
+  --sw-parch: #f4f1e8;
+  --sw-parch-2: #eae5d8;
+  --sw-rule: #c9c0ad;
+  --sw-rule-soft: #ded7c6;
+  --sw-arcane: #4a3a7a;
+  --sw-arcane-lt: #6e59a8;
+  --sw-gold: #b8912f;
+  --sw-gold-lt: #e0c168;
+  --sw-dim: #6f6a5d;
+  --sw-warn: #8a5a1f;
+  color: var(--sw-ink);
+  font-size: 0.82rem;
+  /* Foundry v13's window content is transparent and its default theme is dark,
+     while this layout was designed on a light parchment ground. Without an
+     explicit background the canvas shows straight through the body and the
+     entry rows and diagnostic become unreadable. Paint our own ground. */
+  background: var(--sw-parch);
+}
+
+/* The window frame itself, so the parchment reaches the edges in both themes. */
+.spellwright-app .window-content {
+  padding: 0;
+  background: var(--sw-parch);
+  color: var(--sw-ink);
+}
+
+.spellwright .sw-rail-label {
+  padding: 9px 12px 0;
+  font-size: 0.7rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--sw-dim);
+  font-weight: 600;
+  background: var(--sw-parch-2);
+}
+
+.spellwright .sw-rail {
+  display: flex;
+  gap: 6px;
+  padding: 11px 12px;
+  background: var(--sw-parch-2);
+  border-bottom: 1px solid var(--sw-rule);
+  flex-wrap: wrap;
+}
+
+.spellwright .sw-slot {
+  border: 1px solid var(--sw-rule);
+  background: var(--sw-parch);
+  border-radius: 4px;
+  padding: 7px 9px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 60px;
+  font: inherit;
+  line-height: 1.2;
+  /* Foundry's dark theme colours bare <button> text cream, which on this
+     parchment ground is all but invisible. Both button-based controls state
+     their own colour rather than inheriting the app's. */
+  color: var(--sw-ink);
+}
+.spellwright .sw-slot .sw-slot-n { font-weight: 700; font-size: 0.9rem; }
+/* The chosen slot's fill is its ::before, so it can glide between slots
+   (motion.js). Its own stacking context lets the fill pass over its neighbours
+   while still sitting under its own label. */
+.spellwright .sw-slot.sw-sel {
+  position: relative; z-index: 1;
+  border-color: var(--sw-arcane); color: #fff;
+  --sw-pip-ink: var(--sw-gold-lt);
+}
+.spellwright .sw-slot.sw-sel::before,
+.spellwright .sw-q-row.sw-q-pick::before {
+  content: ""; position: absolute; inset: -1px; z-index: -1; pointer-events: none;
+  border-radius: inherit; background: var(--sw-arcane); transform-origin: 0 0;
+}
+.spellwright .sw-slot.sw-sel .sw-pip { background: var(--sw-gold-lt); border-color: var(--sw-gold-lt); }
+.spellwright .sw-slot.sw-sel .sw-pip.sw-pip-spent { background: transparent; border-color: #8f80c0; }
+.spellwright .sw-slot.sw-out { opacity: 0.42; cursor: not-allowed; }
+
+.spellwright .sw-pips { display: flex; gap: 3px; align-items: center; }
+.spellwright .sw-pip {
+  position: relative;
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--sw-gold); border: 1px solid #8a6c1f;
+}
+.spellwright .sw-pip.sw-pip-spent { background: transparent; border-color: var(--sw-rule); }
+
+.spellwright .sw-body {
+  background: var(--sw-parch);
+  padding: 9px 12px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 236px;
+  /* A full spellbook must not grow the window past the screen. The body is the
+     only part that scrolls; the rail and the footer stay put. */
+  /* A plain pixel cap, deliberately not a vh unit: inside Foundry's window
+     chrome vh resolved to 0 in testing, and min-height then silently won,
+     which happened to scroll but only by accident. */
+  max-height: 420px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.spellwright .sw-empty {
+  margin: 10px 2px;
+  color: var(--sw-dim);
+  font-size: 0.76rem;
+  line-height: 1.5;
+}
+.spellwright .sw-body-head {
+  font-size: 0.72rem;
+  color: var(--sw-dim);
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--sw-rule-soft);
+}
+
+.spellwright .sw-entry {
+  border: 1px solid var(--sw-rule-soft);
+  border-radius: 5px;
+  background: #fff;
+  padding: 8px 10px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: var(--sw-ink);
+}
+.spellwright .sw-entry:hover { border-color: var(--sw-arcane-lt); }
+.spellwright .sw-entry.sw-sel { border-color: var(--sw-arcane); box-shadow: inset 0 0 0 1px var(--sw-arcane); }
+.spellwright .sw-entry-name { flex: 1; min-width: 0; }
+.spellwright .sw-entry-name b { display: block; font-weight: 600; }
+.spellwright .sw-sub { color: var(--sw-dim); font-size: 0.72rem; }
+
+.spellwright .sw-entry-gain {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.spellwright .sw-entry-gain small {
+  display: block;
+  font-weight: 400;
+  color: var(--sw-dim);
+  font-size: 0.68rem;
+}
+.spellwright .sw-manual {
+  font-size: 0.72rem;
+  font-weight: 400;
+  color: var(--sw-dim);
+  font-style: italic;
+}
+
+.spellwright .sw-none { font-size: 0.72rem; font-weight: 400; color: var(--sw-warn); }
+
+.spellwright .sw-diag {
+  font-size: 0.7rem;
+  color: var(--sw-warn);
+  line-height: 1.4;
+  padding: 0 12px 4px;
+}
+.spellwright .sw-diag.sw-diag-ok { color: var(--sw-dim); }
+
+.spellwright .sw-foot {
+  padding: 10px 12px;
+  border-top: 1px solid var(--sw-rule);
+  background: var(--sw-parch-2);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.spellwright .sw-foot button {
+  font: inherit;
+  font-weight: 600;
+  border-radius: 4px;
+  padding: 7px 14px;
+  cursor: pointer;
+  border: 1px solid var(--sw-arcane);
+  background: var(--sw-arcane);
+  color: #fff;
+  width: auto;
+}
+.spellwright .sw-foot .sw-base,
+.spellwright .sw-foot .sw-mode {
+  background: transparent;
+  color: var(--sw-arcane);
+  border-color: var(--sw-rule);
+}
+.spellwright .sw-foot button[disabled] { opacity: 0.45; cursor: not-allowed; }
+.spellwright .sw-foot .sw-mode { margin-left: auto; }
+
+/* The module's own icon, and the console banner, from ONE asset.
+   Foundry's header control and window bar take a CSS CLASS rather than an image
+   path and render it as <i class="...">, so the artwork has to arrive as a
+   background. The icon zooms into the flame and the antlered head: the full
+   frame is mostly fog and turns to mush at the 16px those slots render at,
+   while the crop still reads. Cropping in CSS rather than shipping a second
+   file keeps this to a single 730KB asset. */
+.sw-icon {
+  display: inline-block;
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.2em;
+  background-image: url("../img/spellwright.svg");
+  background-size: 300% auto;
+  background-position: 30% 16%;
+  background-repeat: no-repeat;
+  border-radius: 2px;
+}
+
+/* The banner. Wide crop through the upper third, where the flame and the
+   silhouette live, fading into the parchment so the slot rail below it starts
+   on a clean edge rather than on the painting. */
+.spellwright .sw-banner {
+  position: relative;
+  height: 104px;
+  background-image: url("../img/spellwright.svg");
+  background-size: cover;
+  background-position: center 32%;
+  background-repeat: no-repeat;
+}
+.spellwright .sw-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.14), var(--sw-parch) 96%);
+}
+.spellwright .sw-banner .sw-banner-label {
+  position: absolute;
+  left: 12px;
+  bottom: 7px;
+  z-index: 2;
+  color: #f4efe2;
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
+
+/* The sheet button, injected by sheet.js.
+   The artwork IS the button rather than a thumbnail beside the label: a small
+   square crop next to text read as something pasted on. The darkening gradient
+   is layered in background-image rather than a ::before, because the label is a
+   bare text node with no element to raise above an overlay. */
+.spellwright-open {
+  position: relative;
+  overflow: hidden;
+  width: auto;
+  flex: 0 0 auto;
+  cursor: pointer;
+  padding: 7px 16px 7px 14px;
+  border: 1px solid #7a6a4a;
+  border-radius: 5px;
+  background-image:
+    linear-gradient(90deg, rgba(8, 12, 10, 0.12) 0%, rgba(8, 12, 10, 0.68) 62%),
+    url("../img/spellwright.svg");
+  background-size: cover, cover;
+  background-position: center, 30% 19%;
+  background-repeat: no-repeat, no-repeat;
+  color: #f6f0e2;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.95);
+}
+.spellwright-open:hover {
+  border-color: var(--sw-gold-lt, #e0c168);
+  filter: brightness(1.12);
+}
+
+/* 0.10.0 browse additions: a search box above the list, and "Ask again" on a
+   spell the player told the quick question to stop asking about. */
+.spellwright .sw-search {
+  width: 100%;
+  font: inherit;
+  padding: 6px 9px;
+  border: 1px solid var(--sw-rule);
+  border-radius: 4px;
+  background: #fff;
+  color: var(--sw-ink);
+}
+.spellwright .sw-search:focus { outline: 2px solid var(--sw-arcane-lt); outline-offset: 1px; }
+.spellwright .sw-entry:focus-visible { outline: 2px solid var(--sw-arcane-lt); outline-offset: 1px; }
+.spellwright .sw-askagain {
+  margin-left: 8px;
+  font-size: 0.68rem;
+  color: var(--sw-arcane);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+/* What the upcast bought, on dnd5e's own spell card. */
+.chat-message .spellwright-gain {
+  margin-top: 6px;
+  padding: 5px 8px;
+  border-left: 3px solid #b8912f;
+  background: rgba(184, 145, 47, 0.1);
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+/* A row's display:flex would otherwise beat the hidden attribute the search sets. */
+.spellwright .sw-entry[hidden] { display: none; }
+
+/* The quick question, layout B "Ladder", chosen 2026-10-29.
+   Source: docs/mockups/prompt-variations.html. No banner here: it opens mid-cast,
+   so every pixel above the choices is in the way. One row per higher slot, the
+   suggestion highlighted and focused (Enter casts it), base set apart below. */
+.spellwright.sw-quick { font-size: 0.84rem; }
+.spellwright .sw-q-head {
+  display: flex; align-items: baseline; gap: 8px;
+  padding: 10px 12px; border-bottom: 1px solid var(--sw-rule-soft);
+}
+.spellwright .sw-q-head b { font-size: 0.98rem; }
+.spellwright .sw-q-head span { margin-left: auto; color: var(--sw-dim); font-size: 0.76rem; }
+.spellwright .sw-q-list { display: flex; flex-direction: column; padding: 6px; }
+.spellwright .sw-q-row {
+  display: grid; grid-template-columns: 52px 1fr auto auto; align-items: center; gap: 10px;
+  width: 100%; padding: 7px 8px; border: 1px solid transparent; border-radius: 5px;
+  background: transparent; color: var(--sw-ink); font: inherit; text-align: left; cursor: pointer;
+  line-height: 1.25;
+}
+.spellwright .sw-q-row:hover { background: #fff; border-color: var(--sw-rule-soft); }
+.spellwright .sw-q-row:focus-visible { outline: 2px solid var(--sw-arcane-lt); outline-offset: 1px; }
+.spellwright .sw-q-row[disabled] { opacity: 0.42; cursor: not-allowed; }
+.spellwright .sw-q-lv { font-weight: 700; font-size: 0.9rem; }
+.spellwright .sw-q-gain { font-weight: 700; font-variant-numeric: tabular-nums; min-width: 0; overflow-wrap: anywhere; }
+.spellwright .sw-q-row.sw-q-pick {
+  position: relative; z-index: 1;
+  background: transparent; border-color: var(--sw-arcane); color: #fff;
+  --sw-pip-ink: var(--sw-gold-lt);
+}
+.spellwright .sw-q-base.sw-q-pick .sw-q-lv,
+.spellwright .sw-q-base.sw-q-pick .sw-q-gain { color: #fff; }
+.spellwright .sw-q-row.sw-q-pick .sw-pip { background: var(--sw-gold-lt); border-color: var(--sw-gold-lt); }
+.spellwright .sw-q-row.sw-q-pick .sw-pip.sw-pip-spent { background: transparent; border-color: #8f80c0; }
+.spellwright .sw-q-row.sw-q-pick kbd { background: #5b4a91; color: #fff; border-color: #8f80c0; }
+.spellwright .sw-q-row.sw-q-base {
+  margin-top: 4px; border-top: 1px solid var(--sw-rule-soft); border-radius: 0 0 5px 5px;
+}
+.spellwright .sw-q-base .sw-q-lv, .spellwright .sw-q-base .sw-q-gain { font-weight: 400; color: var(--sw-dim); }
+.spellwright.sw-quick kbd {
+  font: inherit; font-size: 0.68rem; font-weight: 600; line-height: 1; padding: 2px 5px;
+  border-radius: 3px; border: 1px solid var(--sw-rule); border-bottom-width: 2px;
+  background: #fffdf7; color: var(--sw-dim);
+}
+.spellwright.sw-quick .sw-diag { padding: 0 12px 8px; color: var(--sw-dim); }
+.spellwright .sw-q-foot {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px;
+  padding: 8px 12px; background: var(--sw-parch-2); border-top: 1px solid var(--sw-rule);
+  font-size: 0.74rem; color: var(--sw-dim);
+}
+.spellwright .sw-q-link {
+  background: none; border: 0; padding: 0; width: auto; font: inherit; cursor: pointer;
+  color: var(--sw-arcane); text-decoration: underline; text-underline-offset: 2px;
+}
+.spellwright .sw-q-muted { color: var(--sw-ink); }
+.spellwright .sw-q-keys { margin-left: auto; display: flex; gap: 6px; align-items: center; }
+
+/* The count of slots left, beside a slot's pips in the browse rail. */
+.spellwright .sw-pip-count {
+  margin-left: 2px; font-size: 0.68rem; font-weight: 600; line-height: 1;
+  font-variant-numeric: tabular-nums; color: var(--sw-dim);
+}
+.spellwright .sw-slot.sw-sel .sw-pip-count { color: var(--sw-gold-lt); }
+
+/* The upcast card Spellwright posts itself, when dnd5e made no card to carry
+   the line. The combat kit's family frame draws the accent rule, the wax seal
+   and the small-caps header; this adds the pen line under the header (it
+   draws over the header's rule) and the row of what the slot bought. */
+.chat-message .spellwright-card {
+  margin-top: 2px;
+  padding: 6px 9px 7px;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+.spellwright-card .sw-pen {
+  display: block; height: 2px; margin-top: -6px; border-radius: 1px;
+  background: linear-gradient(90deg, var(--ck-acc, #5b3f7a) 0%, color-mix(in srgb, var(--ck-acc, #5b3f7a) 20%, transparent) 100%);
+  transform-origin: left center;
+}
+.spellwright-card .sw-card-row { margin: 6px 0 0; }
+
+/* ---------------------------------------------------------------------------
+   Inked motion (the shared spec, pick B, 2026-11-13). motion.js adds these
+   classes only when the Motion setting is Full and the system does not ask for
+   reduced motion. Every class's resting style is the plain look, so with no
+   animation the end state shows at once. Only transform, translate, opacity,
+   clip-path and a short-lived blur move.
+   --------------------------------------------------------------------------- */
+@keyframes spellwright-unroll {
+  from { clip-path: inset(0 0 100% 0); translate: 0 -4%; }
+  to { clip-path: inset(0); translate: 0 0; }
+}
+@keyframes spellwright-ink {
+  from { opacity: 0; filter: blur(3px); }
+  to { opacity: 1; filter: blur(0); }
+}
+@keyframes spellwright-pen {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+@keyframes spellwright-glide {
+  from { transform: var(--sw-from, none); }
+  to { transform: none; }
+}
+@keyframes spellwright-drain {
+  from { transform: scale(1); }
+  to { transform: scale(0); }
+}
+@keyframes spellwright-fill {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+/* unroll: the quick question's window, and a new Spellwright card. translate,
+   not transform, so Foundry's own window scale is never overridden. */
+.spellwright-app.sw-unroll,
+.spellwright-card.sw-unroll {
+  animation: spellwright-unroll 0.6s cubic-bezier(.25, .8, .3, 1) both;
+}
+
+/* ink-in: a label, a count, a card row, the line on dnd5e's card. */
+.spellwright .sw-ink,
+.spellwright-card .sw-ink,
+.chat-message .spellwright-gain.sw-ink {
+  animation: spellwright-ink 0.55s ease-out var(--sw-delay, 0s) both;
+}
+
+/* pen: under the spell name, starting 0.55s after the card. */
+.spellwright-card .sw-pen.sw-pen-draw {
+  animation: spellwright-pen 0.5s cubic-bezier(.5, 0, .3, 1) 0.55s both;
+}
+
+/* The marker glides from the level chosen before. */
+.spellwright .sw-glide::before {
+  animation: spellwright-glide 0.4s cubic-bezier(.25, .8, .3, 1) both;
+}
+
+/* drain: a spent pip empties; fill: a regained one fills. The ink is the pip's
+   ::after, resting at its end state (empty for a drain, full for a fill). */
+.spellwright .sw-pip.sw-pip-drain::after,
+.spellwright .sw-pip.sw-pip-fill::after {
+  content: ""; position: absolute; inset: -1px; border-radius: 50%; pointer-events: none;
+  background: var(--sw-pip-ink, var(--sw-gold));
+}
+.spellwright .sw-pip.sw-pip-drain::after {
+  transform: scale(0);
+  animation: spellwright-drain 0.4s cubic-bezier(.25, .8, .3, 1) both;
+}
+.spellwright .sw-pip.sw-pip-fill { background: transparent; border-color: var(--sw-rule); }
+.spellwright .sw-pip.sw-pip-fill::after {
+  transform: scale(1);
+  animation: spellwright-fill 0.4s cubic-bezier(.25, .8, .3, 1) both;
+}
+
+/* Rising rings (the owner's pick, idea 6 look A, 2026-11-21): the pips of every
+   level up to the one chosen or hovered fill with light, to match the rings
+   round the token (rings.js adds sw-pip-lit). The light is the pip's ::before:
+   a bright heart over the pip and a soft glow round it, filled and emptied
+   with the spec's drain ease, transform and opacity only. A window that must
+   keep still (sw-still, or the system's reduce motion) shows it at once. */
+.spellwright .sw-pip::before {
+  content: ""; position: absolute; inset: -5px; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle,
+    var(--sw-lit-hot, #b9a0ff) 0 14%,
+    var(--sw-lit, #8a63f0) 40%,
+    color-mix(in srgb, var(--sw-lit, #8a63f0) 40%, transparent) 56%,
+    transparent 74%);
+  transform: scale(0); opacity: 0;
+  transition: transform 0.4s cubic-bezier(.25, .8, .3, 1) var(--sw-lit-delay, 0s),
+    opacity 0.4s cubic-bezier(.25, .8, .3, 1) var(--sw-lit-delay, 0s);
+}
+.spellwright .sw-pip.sw-pip-lit::before { transform: scale(1); opacity: 1; }
+/* On the chosen row or slot the ground is already violet, so the light is warm. */
+.spellwright .sw-slot.sw-sel .sw-pip,
+.spellwright .sw-q-row.sw-q-pick .sw-pip { --sw-lit: #ffd97a; --sw-lit-hot: #fffbe8; }
+.spellwright-app.sw-still .sw-pip::before { transition: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .spellwright-app.sw-unroll,
+  .spellwright-card.sw-unroll,
+  .spellwright .sw-ink,
+  .spellwright-card .sw-ink,
+  .chat-message .spellwright-gain.sw-ink,
+  .spellwright-card .sw-pen.sw-pen-draw,
+  .spellwright .sw-glide::before,
+  .spellwright .sw-pip.sw-pip-drain::after,
+  .spellwright .sw-pip.sw-pip-fill::after { animation: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spellwright .sw-pip::before { transition: none !important; }
+}
+
+/* Nothing gains at this slot (owner's pick 5 B, 2026-11-20): a note naming the slot that would help, and that
+   slot on the rail, dashed, when the character has none of that size. */
+.spellwright .sw-help {
+  margin: 10px 2px;
+  padding: 7px 9px;
+  border-left: 3px solid var(--sw-arcane);
+  background: color-mix(in srgb, var(--sw-arcane) 9%, var(--sw-parch));
+  color: var(--sw-ink);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.spellwright .sw-slot.sw-ghost {
+  background: transparent;
+  border: 1px dashed var(--sw-arcane);
+  color: var(--sw-arcane);
+  box-shadow: none;
+  cursor: default;
+  opacity: 0.85;
+}
+
+/* Dark theme (0.14.2): Foundry's dark theme sets --button-text-color on every button, and a skin such as
+   Set Dresser colours window buttons from it over the colours above, which washed "Don't ask for..." and
+   "Show all spells" out on this parchment. Each button hands that variable its own ink. */
+.spellwright button { --button-text-color: var(--sw-ink) !important; --button-hover-text-color: var(--sw-ink) !important; }
+.spellwright .sw-q-link,
+.spellwright .sw-foot .sw-base,
+.spellwright .sw-foot .sw-mode,
+.spellwright .sw-slot.sw-ghost { --button-text-color: var(--sw-arcane) !important; --button-hover-text-color: var(--sw-arcane) !important; }
+.spellwright .sw-foot button.sw-cast,
+.spellwright .sw-slot.sw-sel,
+.spellwright .sw-q-row.sw-q-pick { --button-text-color: #fff !important; --button-hover-text-color: #fff !important; }
+
+/* 0.17.0 (the kit's settings trim, after Bestiary 0.54.0): a setting's one short line, and its whole explanation behind a small ? that opens under it. */
+details.sw-sethelp { display: inline; }
+details.sw-sethelp > summary { display: inline-grid; place-items: center; width: 16px; height: 16px; margin-left: 4px; border: 1px solid currentColor; border-radius: 50%;
+  font-size: 11px; font-style: normal; font-weight: 600; line-height: 1; list-style: none; cursor: help; opacity: 0.75; vertical-align: 1px; }
+details.sw-sethelp > summary::-webkit-details-marker { display: none; }
+details.sw-sethelp > summary:is(:hover, :focus-visible) { opacity: 1; }
+details.sw-sethelp[open] > summary { opacity: 1; }
+details.sw-sethelp > .sw-sethelp-full { display: block; margin-top: 4px; }
+
+/* 0.18.0: the GM's Correct spell scaling window. It sits in Foundry's own window, so it takes Foundry's
+   theme colours (light and dark alike) and only adds a scrolling list and a quiet note. */
+.spellwright-repair .sw-repair-list { max-height: 320px; overflow: auto; margin: 0.4em 0; padding-left: 1.2em; }
+.spellwright-repair .sw-repair-list ul { margin: 0.15em 0 0.4em; padding-left: 1.1em; }
+.spellwright-repair .sw-repair-note { opacity: 0.8; font-style: italic; }

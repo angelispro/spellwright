@@ -1,0 +1,92 @@
+{{#if choices}}
+<div class="spellwright sw-quick">
+  <div class="sw-q-head">
+    <b>{{spellName}}</b>
+    <span>{{#if choices.base.gain}}{{localize "SPELLWRIGHT.WasAt" formula=choices.base.gain ordinal=choices.base.label}}{{else}}{{localize "SPELLWRIGHT.LevelSpell" ordinal=choices.base.label}}{{/if}}</span>
+  </div>
+  <div class="sw-q-list" role="group" aria-label="{{spellName}}">
+    {{#each choices.up}}
+    <button type="button" class="sw-q-row {{#if this.suggested}}sw-q-pick{{/if}}" data-action="castSlot" data-slot="{{this.key}}" data-level="{{this.level}}"
+            {{#if this.suggested}}data-suggested{{/if}} {{#if this.disabled}}disabled{{/if}}>
+      <span class="sw-q-lv">{{this.label}}</span>
+      <span class="sw-q-gain">{{this.gain}}</span>
+      <span class="sw-pips" data-pips="{{this.key}}">{{#each this.pips}}<i class="sw-pip {{#unless this}}sw-pip-spent{{/unless}}"></i>{{/each}}</span>
+      {{#if this.hotkey}}<kbd>{{this.hotkey}}</kbd>{{/if}}
+    </button>
+    {{/each}}
+    <button type="button" class="sw-q-row sw-q-base" data-action="castBase" data-level="{{choices.base.level}}">
+      <span class="sw-q-lv">{{choices.base.label}}</span>
+      <span class="sw-q-gain">{{#if choices.base.gain}}{{localize "SPELLWRIGHT.CastAtBaseWith" formula=choices.base.gain}}{{else}}{{localize "SPELLWRIGHT.CastAtBase"}}{{/if}}</span>
+      <span class="sw-pips" data-pips="{{choices.base.key}}">{{#each choices.base.pips}}<i class="sw-pip {{#unless this}}sw-pip-spent{{/unless}}"></i>{{/each}}</span>
+      <kbd>B</kbd>
+    </button>
+  </div>
+  {{#if showDiagnostic}}<div class="sw-diag">{{diagnostic}}</div>{{/if}}
+  <footer class="sw-q-foot">
+    {{#if mutedNow}}
+      <span class="sw-q-muted">{{mutedLabel}}</span>
+    {{else if canMute}}
+      <button type="button" class="sw-q-link" data-action="mute">{{muteLabel}}</button>
+    {{/if}}
+    <button type="button" class="sw-q-link" data-action="toggleMode">{{localize "SPELLWRIGHT.BrowseAll"}}</button>
+    <span class="sw-q-keys"><kbd>Enter</kbd> {{localize "SPELLWRIGHT.Keys.Highlighted"}} <kbd>Esc</kbd> {{localize "SPELLWRIGHT.Keys.Cancel"}}</span>
+  </footer>
+</div>
+{{else}}
+<div class="spellwright">
+  <div class="sw-banner">
+    <span class="sw-banner-label">{{localize "SPELLWRIGHT.RailPrompt"}}</span>
+  </div>
+  <div class="sw-rail">
+    {{#each slots}}
+    {{#if this.ghost}}<span class="sw-slot sw-ghost" title="{{localize "SPELLWRIGHT.GhostSlot"}}"><span class="sw-slot-n">{{this.label}}</span></span>{{else}}
+    <button type="button" class="sw-slot {{#if this.selected}}sw-sel{{/if}} {{#if this.disabled}}sw-out{{/if}}"
+            data-slot="{{this.key}}" data-level="{{this.level}}" {{#if this.disabled}}disabled{{/if}}>
+      <span class="sw-slot-n">{{this.label}}</span>
+      <span class="sw-pips" data-pips="{{this.key}}">
+        {{#each this.pips}}<i class="sw-pip {{#unless this}}sw-pip-spent{{/unless}}"></i>{{/each}}
+        <b class="sw-pip-count">{{this.count}}</b>
+      </span>
+    </button>{{/if}}
+    {{/each}}
+  </div>
+
+  <div class="sw-body">
+    <div class="sw-body-head">{{headline}}</div>
+    {{#if searchable}}
+    <input type="search" class="sw-search" data-search placeholder="{{localize "SPELLWRIGHT.Search"}}" value="{{searchText}}" aria-label="{{localize "SPELLWRIGHT.Search"}}">
+    {{/if}}
+    {{#if empty}}{{#if help}}<p class="sw-help"><b>{{help.lead}}</b> {{help.line}}{{#if help.tail}} {{help.tail}}{{/if}}</p>{{else}}<p class="sw-empty">{{localize "SPELLWRIGHT.NothingGains"}}</p>{{/if}}{{/if}}
+    {{#each entries}}
+    <div role="button" tabindex="0" class="sw-entry {{#if this.selected}}sw-sel{{/if}}" data-entry="{{this.id}}" data-search="{{this.searchKey}}">
+      <span class="sw-entry-name">
+        <b>{{this.name}}</b>
+        <span class="sw-sub">{{this.subtitle}}</span>
+        {{#if this.muted}}<span role="button" tabindex="0" class="sw-askagain" data-action="askAgain" data-item="{{this.itemId}}" data-tooltip="{{localize "SPELLWRIGHT.AskAgainHint"}}">{{localize "SPELLWRIGHT.AskAgain"}}</span>{{/if}}
+      </span>
+      <span class="sw-entry-gain">
+        {{#if this.changed}}
+          {{this.formula}}<small>{{localize "SPELLWRIGHT.WasFormula" formula=this.baseFormula}}</small>
+        {{else if this.note}}
+          <span class="sw-manual">{{this.note}}</span>
+        {{else}}
+          <span class="sw-none">{{localize "SPELLWRIGHT.NoScaling"}}</span>
+        {{/if}}
+      </span>
+    </div>
+    {{/each}}
+  </div>
+
+  {{#if showDiagnostic}}
+  <div class="sw-diag {{#if diagnosticIsFine}}sw-diag-ok{{/if}}">{{diagnostic}}</div>
+  {{/if}}
+
+  <footer class="sw-foot">
+    <button type="button" class="sw-cast" data-action="cast" {{#unless canCast}}disabled{{/unless}}>{{castLabel}}</button>
+    <button type="button" class="sw-base" data-action="castBase">{{localize "SPELLWRIGHT.CastAtBase"}}</button>
+    {{#if canToggleMode}}
+    <button type="button" class="sw-mode" data-action="toggleMode">{{toggleLabel}}</button>
+    {{/if}}
+  </footer>
+</div>
+{{/if}}
