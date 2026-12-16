@@ -4,7 +4,7 @@ dnd5e asks about upcasting only some of the time: some spells get a "Cast at lev
 without a word. Spellwright asks exactly where dnd5e stays silent, shows what each higher slot buys ("2d8 + 3",
 "+2 targets"), and spends the slot. **A spell dnd5e already asks about is never touched.**
 
-Foundry v13, dnd5e 5.x (checked on 5.2.5 and 5.3.0). Works with midi-qol and chris-premades.
+For Foundry 13 and 14, dnd5e 5 and 6. Works with midi-qol and chris-premades.
 
 ## At the table
 
@@ -44,10 +44,9 @@ confirm. Old values are kept on each item, and the same window undoes them. 2024
 
 ## Install
 
-Install from the release zip, or drop the `spellwright` folder into your
-Foundry `Data/modules/` directory, then turn it on under Manage Modules. A
-first install, or an update that adds a script, needs the Foundry server
-restarted (a browser reload is not enough).
+1. On Foundry's setup screen, open **Add-on Modules**, press **Install Module**, and paste this into **Manifest URL**:
+   `https://github.com/angelispro/spellwright/releases/latest/download/module.json`
+2. Launch your world, open **Manage Modules**, turn on Spellwright, and save.
 
 ## First use
 
@@ -75,8 +74,6 @@ same window.
 ## Beta, help and license
 
 Runs on Foundry 13 and 14, dnd5e 5 and 6.
-
-Install: in Foundry's Add-on Modules tab press **Install Module** and paste the manifest link from the latest release.
 
 This is a public beta: back up your world before you install it. Spellwright was built with a lot of help from an AI assistant, code and words both. Report a problem on the repository's Issues page with your Foundry and dnd5e versions and any red lines from the console (F12).
 

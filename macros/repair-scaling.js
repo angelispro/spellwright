@@ -1,5 +1,5 @@
 /**
- * The Spellwright - correct SRD spell scaling.
+ * Spellwright - correct SRD spell scaling.
  *
  * Paste into a Script macro. GM only. Select a token, or have a character
  * assigned, then run it.
@@ -17,7 +17,7 @@ if (!actor) ui.notifications.warn("Select a token, or assign yourself a characte
 else if (!game.user.isGM) ui.notifications.warn("Only the GM can rewrite spell data.");
 else {
   const api = game.modules.get("spellwright")?.api;
-  if (!api?.repair) ui.notifications.error("The Spellwright is not loaded.");
+  if (!api?.repair) ui.notifications.error("Spellwright is not loaded.");
   else {
     const preview = await api.repair(actor, { dryRun: true });
     if (!preview.length) ui.notifications.info(`${actor.name}: no spell scaling needs correcting.`);

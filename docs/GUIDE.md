@@ -60,9 +60,9 @@ targets or a longer duration, the line goes on dnd5e's own spell card.
 
 The window opens where you last left it.
 
-**One motion switch for the combat modules.** Marshal, Spellwright, Second Throw,
-Crit & Fumble Tables and Ancestral Weapons share one client setting, "Motion and
-sound (all combat modules)", shown under the first of them you have on. Left at
+**One motion switch with Marshal.** Marshal and Spellwright share one client
+setting, "Motion and sound (Marshal and Spellwright)", shown under Marshal when
+you have both. Left at
 "Each module decides", Spellwright's own Motion setting is used.
 
 **Browses by slot.** The button on the Spells tab opens the console on its own:

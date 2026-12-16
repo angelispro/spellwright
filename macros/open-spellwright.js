@@ -1,5 +1,5 @@
 /**
- * The Spellwright: open the console.
+ * Spellwright: open the console.
  *
  * Paste this into a new Script macro and drag it to your hotbar. It opens the
  * console for your assigned character, or for whichever token you have
