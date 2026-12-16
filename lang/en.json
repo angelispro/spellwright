@@ -2,6 +2,7 @@
   "SPELLWRIGHT.Title": "Spellwright",
   "SPELLWRIGHT.ConsoleTitle": "Spellwright: {name}",
   "SPELLWRIGHT.SheetButton": "Upcast",
+  "SPELLWRIGHT.Spirit.Note": "Conjured by {caster} with a {level}-level slot. It strikes with {caster}'s spell attack.",
   "SPELLWRIGHT.RailPrompt": "Burn which slot?",
   "SPELLWRIGHT.SlotPact": "Pact {ordinal}",
   "SPELLWRIGHT.CastAt": "Cast at {ordinal}",

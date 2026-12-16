@@ -2,7 +2,7 @@
   "id": "spellwright",
   "title": "Spellwright",
   "description": "Makes upcasting consistent. Prompts to upcast exactly where dnd5e would have cast silently at base level, and adds a slot-first console for choosing what a slot buys.",
-  "version": "0.21.1",
+  "version": "0.22.0",
   "compatibility": {
     "minimum": "13",
     "verified": "14.370"
@@ -47,6 +47,7 @@
     "scripts/motion.js",
     "scripts/rings.js",
     "scripts/cast.js",
+    "scripts/spirit-weapon.js",
     "scripts/console.js",
     "scripts/prompt.js",
     "scripts/sheet.js",
@@ -69,5 +70,5 @@
   "url": "https://github.com/angelispro/spellwright",
   "bugs": "https://github.com/angelispro/spellwright/issues",
   "manifest": "https://github.com/angelispro/spellwright/releases/latest/download/module.json",
-  "download": "https://github.com/angelispro/spellwright/releases/download/v0.21.1/spellwright.zip"
+  "download": "https://github.com/angelispro/spellwright/releases/download/v0.22.0/spellwright.zip"
 }

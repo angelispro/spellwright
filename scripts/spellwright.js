@@ -70,6 +70,7 @@ Hooks.once("init", () => {
   const failed = [
     step("registerSettings", () => Spellwright.registerSettings()),
     step("registerCastHooks", () => Spellwright.registerCastHooks()),
+    step("registerSpiritWeapon", () => Spellwright.registerSpiritWeapon()),
     step("registerPromptHook", () => Spellwright.registerPromptHook()),
     step("registerSheetButton", () => Spellwright.registerSheetButton()),
     step("registerHeaderControl", () => Spellwright.registerHeaderControl()),
