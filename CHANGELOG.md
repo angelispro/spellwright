@@ -1,10 +1,17 @@
 # Changelog
 
+## 0.23.0 (public beta)
+
+From 0.22.0, a reload is enough. Both are for Foundry 13 with Chris's Premades' Spiritual Weapon. On Foundry 14, Chris's Premades measures from the weapon and keeps the cast's level by itself, so Spellwright leaves it alone there.
+
+- **The caster swings the Spiritual Weapon from their own inventory.** While the spell lasts, the hero who cast it has a Spiritual Weapon among their weapons, with the attack bonus and dice of the level it was cast at. Its reach is measured from the weapon, not from the hero. It goes when the spell ends. Player characters only.
+- **Casting it again replaces the first weapon**, so a second cast is no longer refused as out of range. Deleting the weapon's token by hand ends the spell.
+
 ## 0.22.0 (public beta)
 
 From 0.21.1, a reload is enough.
 
-- **A summoned Spiritual Weapon has its own attack, at the level it was cast** (with Chris's Premades). The caster's spell attack bonus and the dice the slot bought; nothing to set up.
+- **A summoned Spiritual Weapon has its own attack, at the level it was cast** (Foundry 13, with Chris's Premades). The caster's spell attack bonus and the dice the slot bought; nothing to set up.
 
 ## 0.21.1 (public beta)
 

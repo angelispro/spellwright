@@ -3,6 +3,8 @@
   "SPELLWRIGHT.ConsoleTitle": "Spellwright: {name}",
   "SPELLWRIGHT.SheetButton": "Upcast",
   "SPELLWRIGHT.Spirit.Note": "Conjured by {caster} with a {level}-level slot. It strikes with {caster}'s spell attack.",
+  "SPELLWRIGHT.Spirit.Held": "Your Spiritual Weapon, for as long as the spell lasts. Target a creature within 5 feet of the weapon and use this to strike with it.",
+  "SPELLWRIGHT.Spirit.Over": "That Spiritual Weapon is gone. Cast the spell again.",
   "SPELLWRIGHT.RailPrompt": "Burn which slot?",
   "SPELLWRIGHT.SlotPact": "Pact {ordinal}",
   "SPELLWRIGHT.CastAt": "Cast at {ordinal}",
