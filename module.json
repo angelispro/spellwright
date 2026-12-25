@@ -9,7 +9,8 @@
   },
   "authors": [
     {
-      "name": "Zach"
+      "name": "angelispro",
+      "url": "https://github.com/angelispro"
     }
   ],
   "relationships": {
@@ -70,6 +71,7 @@
   "readme": "README.md",
   "url": "https://github.com/angelispro/spellwright",
   "bugs": "https://github.com/angelispro/spellwright/issues",
+  "changelog": "https://github.com/angelispro/spellwright/blob/main/CHANGELOG.md",
   "manifest": "https://github.com/angelispro/spellwright/releases/latest/download/module.json",
   "download": "https://github.com/angelispro/spellwright/releases/download/v0.24.0/spellwright.zip"
 }
