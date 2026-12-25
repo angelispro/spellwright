@@ -18,6 +18,8 @@ For Foundry 13 and 14, dnd5e 5 and 6. Works with midi-qol and chris-premades.
 - **Browse by slot:** the Spellwright button on the Spells tab (or Shift+U) lists everything a slot can cast and what it
   gains.
 - **What an upcast bought** (extra targets, a longer duration) goes on dnd5e's own spell card.
+- **A willing ally.** Cast a spell whose text only gives a save to an unwilling creature (Enlarge/Reduce, Levitate,
+  Polymorph) on an ally, and a window asks whether to skip the save. Yes: the spell takes effect. Needs midi-qol.
 - With midi-qol's auto consume on, dnd5e's slot dialog is switched off; Spellwright asks instead, and "Cast at base"
   goes straight through.
 
@@ -33,6 +35,7 @@ The full detail (browse mode, chris-premades spells, wands that pay with charges
 | Announce what an upcast gains | each player | on |
 | Motion | each player | Full |
 | Light round your token when you upcast | each player | on |
+| Ask if a willing ally skips the save | GM | on |
 | Allow forcing items past their rating | GM | off (needs Epic Rolls 5e) |
 | Epic Roll for forcing an item / DC | GM | Arcana / 15 |
 

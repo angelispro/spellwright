@@ -195,5 +195,12 @@
   "SPELLWRIGHT.GainWords.three times as many creatures": "three times as many creatures",
   "SPELLWRIGHT.GainWords.twice as many creatures": "twice as many creatures",
   "SPELLWRIGHT.GainWords.undead": "undead",
-  "SPELLWRIGHT.GainWords.until dispelled, no concentration": "until dispelled, no concentration"
+  "SPELLWRIGHT.GainWords.until dispelled, no concentration": "until dispelled, no concentration",
+  "SPELLWRIGHT.Settings.askWilling.Name": "Ask if a willing ally skips the save",
+  "SPELLWRIGHT.Settings.askWilling.Hint": "Some spells only give a save to a creature that does not want them, such as Enlarge/Reduce, Levitate and Polymorph. When someone casts one on an ally, their screen asks whether to skip the save; if they say yes, the save counts as failed and the spell takes effect. Cast on yourself, the save is skipped without asking. Closing the window rolls the save. Needs midi-qol. For the whole table.",
+  "SPELLWRIGHT.Short.askWilling": "Enlarge/Reduce on a friend: skip the save, or roll it.",
+  "SPELLWRIGHT.Willing.One": "{name} is your ally. Skip the saving throw and let {spell} take effect?",
+  "SPELLWRIGHT.Willing.Many": "These are your allies. Who skips the saving throw against {spell}?",
+  "SPELLWRIGHT.Willing.Skip": "Skip the save",
+  "SPELLWRIGHT.Willing.Roll": "Roll the save"
 }

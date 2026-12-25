@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.24.0 (public beta)
+
+From 0.23.0, a reload is enough.
+
+- **A willing ally can skip the save.** Some spells only give a save to a creature that does not want them: Enlarge/Reduce, Levitate, Polymorph. When you cast one on an ally, a small window asks whether to skip the save; if you say yes the spell takes effect. Several allies share one window with a box each. Cast on yourself, the save is skipped without asking. Closing the window rolls the save. World setting, on by default. Needs midi-qol.
+- Chris's Premades and Gambit's Premades ship spells with an empty description; those are recognised by name.
+
 ## 0.23.0 (public beta)
 
 From 0.22.0, a reload is enough. Both are for Foundry 13 with Chris's Premades' Spiritual Weapon. On Foundry 14, Chris's Premades measures from the weapon and keeps the cast's level by itself, so Spellwright leaves it alone there.

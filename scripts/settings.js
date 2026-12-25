@@ -37,7 +37,9 @@ const DEFAULTS = Object.freeze({
   motion: "full",
   // Rings of light round the caster's token while a level is chosen, and
   // their burst on the cast (rings.js). Each screen decides what it draws.
-  castRings: true
+  castRings: true,
+  // 0.24.0: ask the caster whether an ally skips a save the spell gives only to the unwilling (willing.js).
+  askWilling: true
 });
 Spellwright.SETTING_DEFAULTS = DEFAULTS;
 
@@ -73,6 +75,7 @@ function _register() {
     choices: { full: "SPELLWRIGHT.Settings.motion.Full", off: "SPELLWRIGHT.Settings.motion.Off" }
   });
   reg("castRings", { scope: "client", type: Boolean });
+  reg("askWilling", { scope: "world", type: Boolean });
   // 0.17.0: one short line a setting in Configure Settings, the whole explanation behind a ?.
   Hooks.on("renderSettingsConfig", (app, html) => {
     try { Spellwright.dressSettings(app, html); } catch (err) { console.error("Spellwright | settings hints", err); }
@@ -174,7 +177,8 @@ function _settings() {
     itemForceRollKey: read("itemForceRollKey"),
     itemForceDC: Number(read("itemForceDC")) || DEFAULTS.itemForceDC,
     motion: read("motion") === "off" ? "off" : "full",
-    castRings: read("castRings") !== false
+    castRings: read("castRings") !== false,
+    askWilling: read("askWilling") !== false
   };
   if (!_epicRollsActive()) out.allowItemForce = false;
   return out;

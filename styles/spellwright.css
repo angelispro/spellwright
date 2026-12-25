@@ -549,3 +549,6 @@ details.sw-sethelp > .sw-sethelp-full { display: block; margin-top: 4px; }
 .spellwright-repair .sw-repair-list { max-height: 320px; overflow: auto; margin: 0.4em 0; padding-left: 1.2em; }
 .spellwright-repair .sw-repair-list ul { margin: 0.15em 0 0.4em; padding-left: 1.1em; }
 .spellwright-repair .sw-repair-note { opacity: 0.8; font-style: italic; }
+
+/* 0.24.0: one row per ally in the willing question. */
+.sw-willing { display: flex; align-items: center; gap: 8px; padding: 3px 0; }

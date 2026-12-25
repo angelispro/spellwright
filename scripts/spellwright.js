@@ -71,6 +71,7 @@ Hooks.once("init", () => {
     step("registerSettings", () => Spellwright.registerSettings()),
     step("registerCastHooks", () => Spellwright.registerCastHooks()),
     step("registerSpiritWeapon", () => Spellwright.registerSpiritWeapon()),
+    step("registerWilling", () => Spellwright.registerWilling()),
     step("registerPromptHook", () => Spellwright.registerPromptHook()),
     step("registerSheetButton", () => Spellwright.registerSheetButton()),
     step("registerHeaderControl", () => Spellwright.registerHeaderControl()),
